@@ -1,0 +1,26 @@
+name: macOS check
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Show the Mac you got
+        run: |
+          sw_vers
+          uname -m
+          sysctl -n machdep.cpu.brand_string || true
+          echo "RAM bytes: $(sysctl -n hw.memsize)"
+
+      - name: Show Xcode and Swift
+        run: |
+          xcodebuild -version
+          swift --version
+          xcode-select -p
+
+      - name: List available iOS Simulators
+        run: xcrun simctl list devices available
